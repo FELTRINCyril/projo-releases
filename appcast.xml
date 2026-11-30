@@ -3,6 +3,25 @@
     <channel>
         <title>Projo</title>
         <item>
+            <title>0.26.1</title>
+            <pubDate>Mon, 30 Nov 2026 14:11:32 +0100</pubDate>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>447</sparkle:version>
+            <sparkle:shortVersionString>0.26.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>Projo 0.26.1 (bêta)</h2>
+<ul>
+  <li>Canal bêta : cette version est la première bêta de Projo. Pour recevoir les prochaines, activez "Recevoir les versions bêta" dans Réglages &gt; À propos (activé d'office quand la version installée est une bêta). Désactivé, Projo ne propose que les versions stables.</li>
+  <li>Téléchargements : ils ne reprennent plus que 5 minutes après la fermeture du lecteur (90 secondes avant). Votre fournisseur continue de compter une lecture arrêtée pendant environ 5 minutes ; un téléchargement relancé plus tôt pouvait prendre la place d'une nouvelle lecture. Une lecture ouverte pendant ce délai garde les téléchargements en pause. Sur iPhone, la même attente s'applique quand vous quittez l'app.</li>
+  <li>Garde-fou "Vu" : un film ou un épisode n'est plus marqué comme vu après une coupure. Projo compare la durée lue par le lecteur à celle annoncée par votre fournisseur, et ne marque un titre comme vu qu'à 95 % de sa durée réelle.</li>
+  <li>Coupure juste après un déplacement dans la lecture (retour de 10 secondes, saut) : la lecture reprend à l'endroit demandé, au lieu de s'arrêter comme si le film était fini.</li>
+  <li>Journal de lecture exportable (Réglages &gt; Avancé).</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/FELTRINCyril/projo-releases/releases/download/v0.26.1-447/Projo-0.26.1-447.dmg" length="158987134" type="application/octet-stream" sparkle:edSignature="qX6Mhz/k19yTyQ7qqWM2NXw9Yk1OgFk5tUezTvOVuueGdkCSET6rPjgsNVB4FwXokDIYhT8SBIVW2rRhRhZ+AA=="/>
+        </item>
+        <item>
             <title>0.26</title>
             <pubDate>Mon, 23 Nov 2026 15:55:46 +0100</pubDate>
             <sparkle:version>440</sparkle:version>
