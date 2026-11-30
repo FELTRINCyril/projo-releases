@@ -92,13 +92,15 @@
 
   function render(list) {
     box.textContent = "";
-    var latest = list.filter(function (r) { return r.dmg; })[0];
+    // "Dernière version" = the latest stable; betas (prereleases) carry "Bêta".
+    var latest = list.filter(function (r) { return r.dmg && !r.prerelease; })[0];
     list.forEach(function (r) {
       var art = el("article", "release");
       art.id = "v" + r.version;
       var head = el("header", "release-head");
       head.appendChild(el("h2", null, "Projo " + r.version));
-      if (r === latest) head.appendChild(el("span", "release-tag", "Dernière version"));
+      if (r.prerelease) head.appendChild(el("span", "release-tag is-beta", "Bêta"));
+      else if (r === latest) head.appendChild(el("span", "release-tag", "Dernière version"));
       else if (!r.dmg) head.appendChild(el("span", "release-tag is-old", "Historique"));
       var meta = frenchDate(r.date);
       if (r.build) meta = (meta ? meta + " - " : "") + "build " + r.build;

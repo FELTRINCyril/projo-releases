@@ -193,7 +193,7 @@
 
   // ===== Every release (versions page and feedback form) =================
   var RELEASES = "https://api.github.com/repos/" + REPO + "/releases?per_page=100";
-  var RELEASES_KEY = "projo-releases-v1";
+  var RELEASES_KEY = "projo-releases-v2"; // v2: betas (prereleases) kept, with a flag
 
   function parseVersion(tag) {
     var m = /^v?(\d+(?:\.\d+)*)(?:-(\d+))?$/.exec(tag || "");
@@ -214,7 +214,7 @@
 
   function shapeReleases(json) {
     if (!Array.isArray(json)) throw new Error("GitHub API: unexpected list");
-    return json.filter(function (r) { return !r.draft && !r.prerelease; }).map(function (r) {
+    return json.filter(function (r) { return !r.draft; }).map(function (r) {
       var v = parseVersion(r.tag_name);
       if (!v) return null;
       var asset = (r.assets || []).filter(function (a) { return DMG.test(a.name) && TRUSTED.test(a.browser_download_url) && typeof a.size === "number"; })[0];
@@ -223,13 +223,14 @@
         build: v.build,
         date: r.published_at,
         body: typeof r.body === "string" ? r.body : "",
+        prerelease: !!r.prerelease,
         dmg: asset ? { url: asset.browser_download_url, size: asset.size, name: asset.name } : null
       };
     }).filter(Boolean).sort(compareVersions);
   }
 
   function validRelease(r) {
-    return !!r && typeof r.version === "string" && typeof r.body === "string" &&
+    return !!r && typeof r.version === "string" && typeof r.body === "string" && typeof r.prerelease === "boolean" &&
       (r.dmg === null || (TRUSTED.test(r.dmg.url) && typeof r.dmg.size === "number" && isFinite(r.dmg.size)));
   }
 
@@ -570,9 +571,9 @@
     loadReleases().then(function (list) {
       if (!list.length) throw new Error("no release");
       select.textContent = "";
-      var latest = list.filter(function (r) { return r.dmg; })[0] || list[0];
+      var latest = list.filter(function (r) { return r.dmg && !r.prerelease; })[0] || list[0];
       list.forEach(function (r) {
-        var value = r.version + (r.build ? " (" + r.build + ")" : "");
+        var value = r.version + (r.build ? " (" + r.build + ")" : "") + (r.prerelease ? " bêta" : "");
         select.appendChild(option(value, value + (r === latest ? " - dernière version" : "")));
       });
       select.appendChild(option(UNKNOWN_PROJO));
