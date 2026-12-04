@@ -3,6 +3,22 @@
     <channel>
         <title>Projo</title>
         <item>
+            <title>0.26.2</title>
+            <pubDate>Fri, 04 Dec 2026 13:26:59 +0100</pubDate>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>463</sparkle:version>
+            <sparkle:shortVersionString>0.26.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>Projo 0.26.2 (bêta)</h2>
+<ul>
+  <li>Plein écran : la vidéo occupe maintenant tout l'écran dès la fin du passage en plein écran. Elle pouvait rester à son ancienne taille dans un coin, ou dans un cadre trop petit au centre, surtout en pause et sur un écran très large.</li>
+  <li>Changement de bureau : un aller-retour rapide d'un bureau à l'autre ne coupe plus la vidéo, donc plus de petit arrêt au retour. La vidéo n'est coupée qu'après 3 secondes cachée (0,5 seconde avant).</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/FELTRINCyril/projo-releases/releases/download/v0.26.2-463/Projo-0.26.2-463.dmg" length="159178110" type="application/octet-stream" sparkle:edSignature="COSmmegV9MqSIMba3iHL4jXZ4f9bxQLmMZx4lt1kvgELiEe6+ulKnZ47T38Xw9xphhv+h0QXtWOin91o6emnDQ=="/>
+        </item>
+        <item>
             <title>0.26.1</title>
             <pubDate>Mon, 30 Nov 2026 14:11:32 +0100</pubDate>
             <sparkle:channel>beta</sparkle:channel>
