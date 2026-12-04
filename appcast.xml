@@ -3,6 +3,21 @@
     <channel>
         <title>Projo</title>
         <item>
+            <title>0.26.3</title>
+            <pubDate>Fri, 04 Dec 2026 13:53:28 +0100</pubDate>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>464</sparkle:version>
+            <sparkle:shortVersionString>0.26.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>Projo 0.26.3 (bêta)</h2>
+<ul>
+  <li>Bandes noires : certains films arrivent dans une image 16:9 avec leurs bandes noires incrustées. Le film restait alors petit, entouré de noir, en fenêtre comme en plein écran. Projo repère maintenant ces bandes quelques secondes après le début de la lecture et les retire : le film occupe toute la largeur (ou toute la hauteur) disponible. Rien n'est retiré sur une scène sombre ni sur un film sans bandes.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/FELTRINCyril/projo-releases/releases/download/v0.26.3-464/Projo-0.26.3-464.dmg" length="159229310" type="application/octet-stream" sparkle:edSignature="ABFnbmsqjSSwokF4PxOKNFdOxIJ8Q6vNaCFcT944jHMrph29oLC7YJgC8FoNopx04pm0uta/Oi1wCmp+cjCgCA=="/>
+        </item>
+        <item>
             <title>0.26.2</title>
             <pubDate>Fri, 04 Dec 2026 13:26:59 +0100</pubDate>
             <sparkle:channel>beta</sparkle:channel>
